@@ -1,0 +1,20 @@
+{
+    "users": [
+        {
+            "name": "Test Account",
+            "email": "test@gmail.com",
+            "pass": "test",
+            "prefs": ["Quiet", "Sockets"],
+            "lat": 52.634887835442456,
+            "lng": 1.250786611644583
+        },
+        {
+            "name": "Admin Account",
+            "email": "admin@gmail.com",
+            "pass": "admin",
+            "prefs": ["Sockets"],
+            "lat": 52.62093946802822,
+            "lng": 1.2373761614237675
+        }
+    ]
+}

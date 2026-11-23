@@ -1,0 +1,59 @@
+{
+    "tags": ["Quiet", "Sockets", "Group Study", "Wi-Fi", "Natural Light", "24/7 Access"],
+    "locations": [
+        {
+            "name": "BarSU",
+            "area": "Union House (Central)",
+            "lat": 52.62142537701891,
+            "lng": 1.24134552895556130,
+            "img": "assets/Location_BarSU.png",
+            "tags": ["Group Study", "Sockets", "Wi-Fi"],
+            "desc": "Casual social booths and large tables inside Union House, ideal for relaxed group sessions with easy plug access and food nearby."
+        },
+        {
+            "name": "Congregation Hall",
+            "area": "Central Campus",
+            "lat": 52.622165406428245,
+            "lng": 1.2423328553315853,
+            "img": "assets/Location_CongregationHall.png",
+            "tags": ["Quiet", "Group Study", "Wi-Fi"],
+            "desc": "Spacious hall and study rooms near the main square, available for open drop-in and evening study sessions."
+        },
+        {
+            "name": "Library",
+            "area": "Central Campus",
+            "lat": 52.62105444592446,
+            "lng": 1.2407700779529924,
+            "img": "assets/Location_Library.png",
+            "tags": ["Quiet", "Sockets", "Group Study", "Wi-Fi", "Natural Light", "24/7 Access"],
+            "desc": "Multiple floors of dedicated silent zones, individual study booths, PC labs, and bookable group rooms with 24/7 campus card access."
+        },
+        {
+            "name": "New Science Building",
+            "area": "West Campus",
+            "lat": 52.62189910005492,
+            "lng": 1.2335685398019465,
+            "img": "assets/Location_NewScienceBuilding.png",
+            "tags": ["Group Study", "Sockets", "Wi-Fi", "Natural Light"],
+            "desc": "Modern science hub featuring bright open space, break-out seating, power outlets, and ground-floor seminar study spaces."
+        },
+        {
+            "name": "The Enterprise Centre",
+            "area": "West Campus",
+            "lat": 52.62534624867215,
+            "lng": 1.2401000992397224,
+            "img": "assets/Location_TheEnterpriseCentre.png",
+            "tags": ["Quiet", "Sockets", "Wi-Fi", "Natural Light"],
+            "desc": "Wooden building with bright, calm workspaces, large windows, and an on-site foyer cafe."
+        },
+        {
+            "name": "The Julian Study Centre",
+            "area": "West Campus",
+            "lat": 52.6220880686485,
+            "lng": 1.2340810543441223,
+            "img": "assets/Location_TheJulianStudyCentre.png",
+            "tags": ["Group Study", "Sockets", "Wi-Fi", "Natural Light"],
+            "desc": "Four stories of collaborative zones with floor-to-ceiling windows, plenty of charging sockets, and Cafe downstairs."
+        }
+    ]
+}
