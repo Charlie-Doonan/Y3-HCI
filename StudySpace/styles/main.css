@@ -1,38 +1,146 @@
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-body { color: black; background: white; }
-a { text-decoration: none; color: inherit; }
-.hidden { display: none !important; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, sans-serif;
+}
+body {
+    color: black;
+    background: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+.hidden {
+    display: none !important;
+}
 
-.app { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
+.desktop-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    border-bottom: 1px solid gray;
+}
+.brand {
+    font-weight: 800;
+    font-size: 18px;
+}
 
-/* Desktop Navigation */
-.desktop-nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; border-bottom: 1px solid white; }
-.brand { font-weight: 800; font-size: 18px; }
-.desktop-nav nav { display: flex; gap: 12px; }
-.desktop-nav a, .mobile-nav a { font-size: 14px; font-weight: 600; color: gray; padding: 6px 12px; border-radius: 6px; }
-.desktop-nav a.active, .mobile-nav a.active { color: black; background: white; }
-.mobile-nav, .mobile-brand { display: none; }
+.desktop-nav nav {
+    display: flex;
+    gap: 12px;
+}
+.desktop-nav a,
+.mobile-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: gray;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+.desktop-nav a.active,
+.mobile-nav a.active {
+    color: black;
+    background: white;
+}
+.mobile-nav,
+.mobile-brand {
+    display: none;
+}
 
-/* Mobile Nav Icons and Logo sizing */
-.nav-icon { width: 20px; height: 20px; object-fit: contain; }
-.brand-logo { width: 120px; height: auto; object-fit: contain; }
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+.brand-logo {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+}
 
-/* Page & Shared Components */
-.page { width: 100%; max-width: 1200px; margin: 0 auto; flex: 1; padding: 40px; display: flex; flex-direction: column; }
+.page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
 
-.btn { display: block; width: 100%; padding: 12px 16px; border-radius: 10px; border: 1.5px solid black; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; }
-.btn-dark { background: gray; }
-.btn-light { background: white; }
-.btn-danger { background: red; }
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid black;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+.btn-dark {
+    background: gray;
+}
+.btn-light {
+    background: white;
+}
+.btn-danger {
+    background: red;
+}
 
-.tags { display: flex; gap: 6px; }
-.tags span { font-size: 11px; font-weight: 700; padding: 3px 8px; border: 1.5px solid black; border-radius: 6px; }
+.tags {
+    display: flex;
+    gap: 6px;
+}
+.tags span {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border: 1.5px solid black;
+    border-radius: 6px;
+}
 
-/* Mobile & Tablet View (1:1 Wireframe) */
-@media (max-width: 768px) {
-  .desktop-nav { display: none; }
-  .mobile-brand { display: block; font-weight: 700; font-size: 14px; color: gray; margin-bottom: 24px; }
-  .page { padding: 24px 20px; }
-  .mobile-nav { display: flex; justify-content: space-around; padding: 8px 12px 12px; border-top: 1px solid white; margin-top: auto; }
-  .mobile-nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; }
+@media (max-width: 590px) {
+    .desktop-nav {
+        display: none;
+    }
+    .mobile-brand {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        color: gray;
+        margin-bottom: 24px;
+    }
+    .page {
+        padding: 24px 20px;
+    }
+    .mobile-nav {
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 12px 12px;
+        border-top: 1px solid gray;
+        margin-top: auto;
+    }
+    .mobile-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+    }
 }
