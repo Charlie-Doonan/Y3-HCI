@@ -1,11 +1,12 @@
 const $ = (id) => document.getElementById(id);
 
-// Stores Location Info, Active Filters, Search Text, Coordinates
+// Stores Location Info, Active Filters, Search Text, Coordinates, Map View
 let TAGS = [],
     LOCATIONS = [],
     filters = [],
     query = "";
     userPos = null;
+    isMapView = false;
 
 // Calculates distance in minutes from user's location and set location info coordinates
 // Uses straight line distance then estimates walking distance
@@ -48,9 +49,9 @@ const renderList = () => {
             filters.every((f) => loc.tags.includes(f))
     );
     
-    // Shows an empty message if no locations match preferences
-    $("emptyMsg").classList.toggle("hidden", list.length > 0);
-    $("grid").classList.toggle("hidden", list.length === 0);
+    // Shows an empty message if no locations match preferences (stays hidden in Map view)
+    $("emptyMsg").classList.toggle("hidden", isMapView || list.length > 0);
+    $("grid").classList.toggle("hidden", isMapView || list.length === 0);
     
     // Adds HTML for each matching location
     // Includes walking distance in minutes if location & user coordinates are available
@@ -91,6 +92,18 @@ $("searchInput").oninput = (e) => {
     query = e.target.value.trim();
     renderList();
 };
+
+// Toggles between List view and Google My Maps embed view
+const setView = (showMap) => {
+    isMapView = showMap;
+    $("btnList").classList.toggle("active", !showMap);
+    $("btnMap").classList.toggle("active", showMap);
+    $("mapView").classList.toggle("hidden", !showMap);
+    renderList();
+};
+
+$("btnList").onclick = () => setView(false);
+$("btnMap").onclick = () => setView(true);
 
 // Event Listeniser to close the modal using multiple methods (button, backdrop, escape key)
 const closeModal = () => $("backdrop").classList.add("hidden");
