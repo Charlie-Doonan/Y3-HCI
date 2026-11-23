@@ -133,6 +133,20 @@
     padding: 40px 0;
     font-size: 14px;
 }
+.map-wrap {
+    width: 100%;
+    height: 520px;
+    border: 1.5px solid black;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgb(247, 244, 244);
+}
+.map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
 
 /* Location details for modal */
 .backdrop {
@@ -211,6 +225,10 @@
     }
     .arrow {
         align-self: center;
+    }
+    .map-wrap {
+        height: 60dvh;
+        min-height: 360px;
     }
     .backdrop {
         align-items: flex-end;
