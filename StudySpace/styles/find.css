@@ -144,6 +144,10 @@
     flex-direction: column;
     gap: 14px;
 }
+#mDesc {
+    color: gray;
+    line-height: 1.5;;
+}
 .close-btn {
     position: absolute;
     top: 14px;
