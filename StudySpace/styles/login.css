@@ -1,20 +1,148 @@
-.box { width: 100%; max-width: 400px; margin: auto; }
-.logo { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 800; margin-bottom: 20px; }
-.tabs { display: grid; grid-template-columns: 1fr 1fr; background: white; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
-.tabs button { padding: 8px; border: none; border-radius: 8px; background: none; font-weight: 700; color: gray; cursor: pointer; }
-.tabs button.active { background: white; color: black; }
-.stack { display: flex; flex-direction: column; gap: 12px; }
-.field { padding: 12px; border: 1px solid white; border-radius: 8px; font-size: 14px; }
-.err { font-size: 13px; color: red; font-weight: 600; }
-.head-row { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 10px; }
-.logout { background: none; border: 1px solid white; border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
-.info { display: flex; flex-direction: column; gap: 8px; font-size: 14px; margin-bottom: 18px; }
-.info div { display: grid; grid-template-columns: 85px 1fr; }
-.hint { font-size: 13px; color: gray; margin: 6px 0 8px; }
-.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.box {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+.tabs button {
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    font-weight: 700;
+    color: gray;
+    cursor: pointer;
+}
+.tabs button.active {
+    background: white;
+    color: black;
+}
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.field {
+    padding: 12px;
+    border: 1px solid white;
+    border-radius: 8px;
+    font-size: 14px;
+}
+.err {
+    font-size: 13px;
+    color: red;
+    font-weight: 600;
+}
+.head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 10px;
+}
+.logout {
+    background: none;
+    border: 1px solid white;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+.info div {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+}
+.hint {
+    font-size: 13px;
+    color: gray;
+    margin: 6px 0 8px;
+}
+.btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+.pref-wrap {
+    position: relative;
+    margin-bottom: 18px;
+}
+.select-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1.5px solid black;
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    min-height: 44px;
+    background: white;
+}
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.placeholder-txt {
+    font-size: 13px;
+    color: gray;
+}
+.pref-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 6px);
+    background: white;
+    border: 1.5px solid black;
+    border-radius: 8px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 20;
+}
+.pref-menu.hidden {
+    display: none;
+}
+.pref-opt {
+    text-align: left;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.pref-opt.active {
+    background: black;
+    color: white;
+}
 
-.pref-wrap { position: relative; margin-bottom: 18px; }
-.select-box { display: flex; justify-content: space-between; align-items: center; border: 1.5px solid black; border-radius: 8px; padding: 10px 12px; cursor: pointer; min-height: 44px; background: white; }
-.selected-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.placeholder-txt { font-size: 13px; color: gray; }
-@media (max-width: 768px) { .box { margin: 0 auto; } }
+@media (max-width: 590px) {
+    .box {
+        margin: 0 auto;
+    }
+}
