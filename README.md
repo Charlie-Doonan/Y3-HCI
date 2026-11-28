@@ -37,3 +37,4 @@ Responsive web app to aid students in finding a study location, by filtering and
 | :--- | :--- | :--- |
 | `test@gmail.com` | `test` | Quiet, Sockets |
 | `admin@gmail.com` | `admin` | Sockets |
+
