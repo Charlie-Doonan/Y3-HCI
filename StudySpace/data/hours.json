@@ -1,0 +1,56 @@
+{
+    "BarSU": {
+        "Monday": { "open": "12:00", "close": "01:00" },
+        "Tuesday": { "open": "12:00", "close": "01:00" },
+        "Wednesday": { "open": "12:00", "close": "01:00" },
+        "Thursday": { "open": "12:00", "close": "01:00" },
+        "Friday": { "open": "12:00", "close": "13:22" },
+        "Saturday": { "open": "09:00", "close": "12:00" },
+        "Sunday": { "open": "16:00", "close": "22:00" }
+    },
+    "Congregation Hall": {
+        "Monday": { "open": "09:00", "close": "17:00" },
+        "Tuesday": { "open": "09:00", "close": "17:00" },
+        "Wednesday": { "open": "09:00", "close": "17:00" },
+        "Thursday": { "open": "09:00", "close": "17:00" },
+        "Friday": { "open": "09:00", "close": "14:16" },
+        "Saturday": { "open": "09:00", "close": "12:12" },
+        "Sunday": { "open": "Closed", "close": "Closed" }
+    },
+    "Library": {
+        "Monday": { "open": "24/7", "close": "24/7" },
+        "Tuesday": { "open": "24/7", "close": "24/7" },
+        "Wednesday": { "open": "24/7", "close": "24/7" },
+        "Thursday": { "open": "24/7", "close": "24/7" },
+        "Friday": { "open": "24/7", "close": "24/7" },
+        "Saturday": { "open": "24/7", "close": "24/7" },
+        "Sunday": { "open": "24/7", "close": "24/7" }
+    },
+    "New Science Building": {
+        "Monday": { "open": "06:00", "close": "22:00" },
+        "Tuesday": { "open": "06:00", "close": "22:00" },
+        "Wednesday": { "open": "06:00", "close": "22:00" },
+        "Thursday": { "open": "06:00", "close": "22:00" },
+        "Friday": { "open": "06:00", "close": "22:00" },
+        "Saturday": { "open": "Closed", "close": "Closed" },
+        "Sunday": { "open": "Closed", "close": "Closed" }
+    },
+    "The Enterprise Centre": {
+        "Monday": { "open": "08:30", "close": "17:30" },
+        "Tuesday": { "open": "08:30", "close": "17:30" },
+        "Wednesday": { "open": "08:30", "close": "17:30" },
+        "Thursday": { "open": "08:30", "close": "17:30" },
+        "Friday": { "open": "08:30", "close": "17:30" },
+        "Saturday": { "open": "Closed", "close": "Closed" },
+        "Sunday": { "open": "Closed", "close": "Closed" }
+    },
+    "The Julian Study Centre": {
+        "Monday": { "open": "08:00", "close": "22:00" },
+        "Tuesday": { "open": "08:00", "close": "22:00" },
+        "Wednesday": { "open": "08:00", "close": "22:00" },
+        "Thursday": { "open": "08:00", "close": "22:00" },
+        "Friday": { "open": "Closed", "close": "Closed" },
+        "Saturday": { "open": "Closed", "close": "Closed" },
+        "Sunday": { "open": "Closed", "close": "Closed" }
+    }
+}
