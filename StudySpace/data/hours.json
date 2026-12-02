@@ -4,8 +4,8 @@
         "Tuesday": { "open": "12:00", "close": "01:00" },
         "Wednesday": { "open": "12:00", "close": "01:00" },
         "Thursday": { "open": "12:00", "close": "01:00" },
-        "Friday": { "open": "12:00", "close": "13:22" },
-        "Saturday": { "open": "09:00", "close": "12:00" },
+        "Friday": { "open": "12:00", "close": "02:00" },
+        "Saturday": { "open": "12:00", "close": "01:00" },
         "Sunday": { "open": "16:00", "close": "22:00" }
     },
     "Congregation Hall": {
@@ -13,8 +13,8 @@
         "Tuesday": { "open": "09:00", "close": "17:00" },
         "Wednesday": { "open": "09:00", "close": "17:00" },
         "Thursday": { "open": "09:00", "close": "17:00" },
-        "Friday": { "open": "09:00", "close": "14:16" },
-        "Saturday": { "open": "09:00", "close": "12:12" },
+        "Friday": { "open": "09:00", "close": "17:00" },
+        "Saturday": { "open": "Closed", "close": "Closed" },
         "Sunday": { "open": "Closed", "close": "Closed" }
     },
     "Library": {
@@ -45,12 +45,12 @@
         "Sunday": { "open": "Closed", "close": "Closed" }
     },
     "The Julian Study Centre": {
-        "Monday": { "open": "08:00", "close": "22:00" },
-        "Tuesday": { "open": "08:00", "close": "22:00" },
-        "Wednesday": { "open": "08:00", "close": "22:00" },
-        "Thursday": { "open": "08:00", "close": "22:00" },
-        "Friday": { "open": "Closed", "close": "Closed" },
-        "Saturday": { "open": "Closed", "close": "Closed" },
-        "Sunday": { "open": "Closed", "close": "Closed" }
+        "Monday": { "open": "09:00", "close": "17:00" },
+        "Tuesday": { "open": "09:00", "close": "17:00" },
+        "Wednesday": { "open": "09:00", "close": "17:00" },
+        "Thursday": { "open": "09:00", "close": "17:00" },
+        "Friday": { "open": "09:00", "close": "17:00" },
+        "Saturday": { "open": "09:00", "close": "17:00" },
+        "Sunday": { "open": "09:00", "close": "17:00" }
     }
 }
