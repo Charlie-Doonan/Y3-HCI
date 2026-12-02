@@ -1,8 +1,13 @@
 /* Container and Logo */
 .box {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     margin: auto;
+    background: white;
+    border: 2px solid black;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 6px 6px 0 black;
 }
 .logo {
     display: flex;
@@ -10,31 +15,47 @@
     align-items: center;
     gap: 6px;
     font-weight: 800;
+    font-size: 20px;
     margin-bottom: 20px;
+}
+.box .brand-logo {
+    width: 120px;
+    height: 46px;
+    object-fit: cover;
+    object-position: 50% 44%;
+}
+.logo span {
+    color: rgb(62, 64, 187);
 }
 
 /* Login / Signup modes */
 .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    background: rgb(238, 240, 238);
+    gap: 4px;
+    background: rgb(238, 238, 252);
+    border: 1.5px solid black;
     padding: 4px;
-    border-radius: 15px;
-    margin-bottom: 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
 }
 .tabs button {
     padding: 8px;
-    border: none;
-    border-radius: 0px;
+    border: 1.5px solid transparent;
     background: none;
-    border-radius: 15px;
+    border-radius: 9px;
     font-weight: 700;
     color: gray;
     cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s;
+}
+.tabs button:hover {
+    color: black;
 }
 .tabs button.active {
     background: rgb(198, 198, 243);
-    border-radius: 15px;
+    border-color: black;
+    box-shadow: 2px 2px 0 black;
     color: black;
 }
 
@@ -42,18 +63,53 @@
 .stack {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 .field {
     padding: 12px;
-    border: 1px solid rgb(161, 160, 160);
+    border: 1.5px solid black;
     border-radius: 8px;
     font-size: 14px;
+    background: white;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+.field:focus {
+    outline: none;
+    border-color: rgb(62, 64, 187);
+    box-shadow: 3px 3px 0 rgb(62, 64, 187);
 }
 .err {
     font-size: 13px;
-    color: red;
+    color: rgb(185, 28, 28);
     font-weight: 600;
+    background: rgb(254, 236, 236);
+    border: 1.5px solid rgb(185, 28, 28);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+/* Buttons on this page, same black outline and shadow as Home */
+.box .btn {
+    box-shadow: 3px 3px 0 black;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.box .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 black;
+}
+.box .btn-dark {
+    background: rgb(62, 64, 187);
+    color: white;
+}
+.box .btn-light {
+    background: white;
+}
+.box .btn-light:hover {
+    background: rgb(238, 238, 252);
+}
+.box .btn-danger {
+    background: rgb(220, 38, 38);
+    color: white;
 }
 
 /* Profile dashboard and account details */
@@ -61,44 +117,65 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 18px 0 10px;
+    margin: 6px 0 12px;
+}
+#inView h3 {
+    font-size: 16px;
 }
 .logout {
     background: rgb(240, 116, 116);
-    border: 1px solid black;
+    color: black;
+    border: 1.5px solid black;
     border-radius: 20px;
-    padding: 4px 10px;
+    padding: 5px 12px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    box-shadow: 2px 2px 0 black;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.logout:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 black;
 }
 .info {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     font-size: 14px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
+    border: 1.5px solid black;
+    border-radius: 10px;
+    overflow: hidden;
 }
 .info div {
     display: grid;
-    grid-template-columns: 85px 1fr;
+    grid-template-columns: 95px 1fr;
+    align-items: center;
+    padding: 10px 12px;
+    border-top: 1.5px solid rgb(225, 225, 250);
+}
+.info div:first-child {
+    border-top: none;
+}
+.info strong {
+    color: rgb(62, 64, 187);
 }
 .hint {
     font-size: 13px;
-    color: rgb(172, 168, 168);
-    margin: 6px 0 8px;
+    color: gray;
+    margin: 4px 0 10px;
 }
 .btn-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
 /* Preferences dropdown box */
 .pref-wrap {
     position: relative;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 .select-box {
     display: flex;
@@ -108,8 +185,13 @@
     border-radius: 8px;
     padding: 10px 12px;
     cursor: pointer;
-    min-height: 44px;
-    background: rgb(243, 240, 240);
+    min-height: 46px;
+    background: white;
+    box-shadow: 3px 3px 0 black;
+    transition: background 0.15s;
+}
+.select-box:hover {
+    background: rgb(238, 238, 252);
 }
 .selected-tags {
     display: flex;
@@ -118,37 +200,47 @@
 }
 .placeholder-txt {
     font-size: 13px;
-    color: rgb(92, 88, 88);
+    color: gray;
 }
 .pref-menu {
     top: calc(100% + 6px);
-    background: rgb(231, 229, 229);
+    margin-top: 10px;
+    background: white;
     border: 1.5px solid black;
     border-radius: 8px;
     padding: 6px;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    box-shadow: 3px 3px 0 black;
 }
 .pref-menu.hidden {
     display: none;
 }
 .pref-opt {
     text-align: left;
-    padding: 8px 10px;
-    border: none;
+    padding: 9px 10px;
+    border: 1.5px solid transparent;
     border-radius: 6px;
     background: none;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.12s;
+}
+.pref-opt:hover {
+    background: rgb(238, 238, 252);
 }
 .pref-opt.active {
     background: rgb(198, 198, 243);
+    border-color: black;
     color: black;
 }
+.pref-opt.active::after {
+    content: " ✓";
+}
 
-/* Passowrd visibility toggle */
+/* Password visibility toggle */
 .pass-wrap {
     position: relative;
     display: flex;
@@ -165,7 +257,7 @@
     border: none;
     font-size: 12px;
     font-weight: 700;
-    color: rgb(92, 88, 88);
+    color: rgb(62, 64, 187);
     cursor: pointer;
 }
 .dash-pass {
@@ -175,18 +267,23 @@
     gap: 8px;
 }
 .pass-toggle-sm {
-    background: rgb(233, 228, 228);
-    border: 1px solid black;
+    background: rgb(238, 238, 252);
+    border: 1.5px solid black;
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
 }
+.pass-toggle-sm:hover {
+    background: rgb(198, 198, 243);
+}
 
 /* Mobile Responsiveness */
 @media (max-width: 590px) {
     .box {
         margin: 0 auto;
+        padding: 20px;
+        box-shadow: 4px 4px 0 black;
     }
 }
