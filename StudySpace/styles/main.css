@@ -7,7 +7,8 @@
 }
 body {
     color: black;
-    background: white;
+    /* Page background fade, shared by every page */
+    background: linear-gradient(180deg, rgb(225, 225, 250) 0%, rgb(244, 244, 253) 55%, white 100%);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -30,33 +31,58 @@ a {
 
 /* Navigation and Logo Img */
 .desktop-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 40px;
-    border-bottom: 1px solid gray;
+    padding: 14px 40px;
+    background: white;
+    border-bottom: 2px solid black;
 }
 .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 800;
-    font-size: 18px;
+    font-size: 20px;
+}
+.brand img {
+    height: 26px;
+    width: auto;
 }
 
 .desktop-nav nav {
     display: flex;
-    gap: 12px;
+    gap: 10px;
 }
-.desktop-nav a,
+.desktop-nav a:not(.brand),
 .mobile-nav a {
     font-size: 14px;
-    font-weight: 600;
-    color: gray;
-    padding: 6px 12px;
-    border-radius: 6px;
+    font-weight: 700;
+    color: rgb(70, 70, 70);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.desktop-nav a:not(.brand):hover,
+.mobile-nav a:hover {
+    color: black;
+    background: rgb(238, 238, 252);
+    border-color: black;
 }
 .desktop-nav a.active,
 .mobile-nav a.active {
     color: black;
-    background: rgb(233, 228, 228);
+    background: rgb(198, 198, 243);
+    border-color: black;
+    box-shadow: 3px 3px 0 black;
+}
+.desktop-nav a.active:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 black;
 }
 .mobile-nav,
 .mobile-brand {
@@ -126,11 +152,17 @@ a {
         display: none;
     }
     .mobile-brand {
-        display: block;
-        font-weight: 700;
-        font-size: 14px;
-        color: gray;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 16px;
+        color: black;
         margin-bottom: 24px;
+    }
+    .mobile-brand img {
+        height: 20px;
+        width: auto;
     }
     .page {
         padding: 24px 20px;
@@ -138,8 +170,12 @@ a {
     .mobile-nav {
         display: flex;
         justify-content: space-around;
-        padding: 8px 12px 12px;
-        border-top: 1px solid gray;
+        position: sticky;
+        bottom: 0;
+        z-index: 40;
+        padding: 10px 12px 14px;
+        background: white;
+        border-top: 2px solid black;
         margin-top: auto;
     }
     .mobile-nav a {
@@ -147,6 +183,11 @@ a {
         flex-direction: column;
         align-items: center;
         gap: 3px;
+        min-width: 76px;
+        padding: 6px 12px;
         font-size: 11px;
+    }
+    .mobile-nav a.active {
+        box-shadow: 2px 2px 0 black;
     }
 }
