@@ -1,4 +1,4 @@
-// Stores hours data, alert tracking sets, and audio state
+// Stores hours data, alert tracking, audio state
 let hoursData = {},
     dismissed = new Set(),
     sounded = new Set(),
@@ -7,8 +7,8 @@ let hoursData = {},
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const getEl = (id) => document.getElementById(id);
 
-// Plays a two-tone chime (or queues it until the user clicks/taps if blocked by browser)
-const playChime = () => {
+// Plays audio or queues it until user clicks if blocked
+const playAudio = () => {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     const ctx = new Ctx();
@@ -34,18 +34,18 @@ const playChime = () => {
     document.addEventListener(e, () => {
         if (pendingAudio) {
             pendingAudio = false;
-            playChime();
+            playAudio();
         }
     }, { passive: true })
 );
 
-// Converts "HH:MM" into minutes since midnight
+// Converts "HH:MM" into minutes
 const toMins = (t) => {
     const [h, m] = t.split(":").map(Number);
     return h * 60 + m;
 };
 
-// Returns formatted hours text and closing-soon minutes for a location
+// Returns formatted hours text for the closing soon minutes for a location
 const getHoursInfo = (name) => {
     const now = new Date(),
         nowMins = now.getHours() * 60 + now.getMinutes(),
@@ -58,7 +58,7 @@ const getHoursInfo = (name) => {
     if (sched.open === "24/7") return { text: `${today}: Open 24/7`, minsLeft: null };
     if (sched.open === "Closed") return { text: `${today}: Closed today`, minsLeft: null };
 
-    // Check if still open from yesterday's past-midnight shift (e.g. 12:00 - 01:00)
+    // Check if still open from yesterday (past midnight)
     if (ySched && ySched.open !== "24/7" && ySched.open !== "Closed") {
         const yOpen = toMins(ySched.open),
             yClose = toMins(ySched.close);
@@ -68,7 +68,7 @@ const getHoursInfo = (name) => {
         }
     }
 
-    // Check today's schedule
+    // Check current day schedule
     const open = toMins(sched.open);
     let close = toMins(sched.close);
     if (close <= open) close += 1440;
@@ -81,13 +81,13 @@ const getHoursInfo = (name) => {
     return { text: `${today}: ${sched.open} - ${sched.close}`, minsLeft: left <= 30 ? left : null };
 };
 
-// Injects and updates hours on cards, modal, and the closing-soon banner
+// Updates hours on cards and modal and on the banner
 const updateHoursUI = () => {
     const active = new Set(),
         closing = [];
     let hasNew = false;
 
-    // 1. Update hours under area & distance on each visible location card
+    // Updates hour under area / distance text on each study location card
     document.querySelectorAll("#grid .card").forEach((card) => {
         const name = card.querySelector("h3")?.textContent.trim(),
             sub = card.querySelector(".sub");
@@ -112,7 +112,7 @@ const updateHoursUI = () => {
         }
     });
 
-    // 2. Update hours under area & distance inside the location modal
+    // Updates the hour shown under a locations card and modal
     const mTitle = getEl("mTitle")?.textContent.trim(),
         mLoc = getEl("mLoc");
     if (mTitle && mLoc && !getEl("backdrop")?.classList.contains("hidden")) {
@@ -127,10 +127,10 @@ const updateHoursUI = () => {
         if (mHours.textContent !== text) mHours.textContent = text;
     }
 
-    // 3. Reset tracking once a venue closes and update the alert banner
+    // Reset tracking once a study location closes and updates alert banner
     dismissed.forEach((n) => !active.has(n) && dismissed.delete(n));
     sounded.forEach((n) => !active.has(n) && sounded.delete(n));
-    if (hasNew) playChime();
+    if (hasNew) playAudio();
 
     const grid = getEl("grid"),
         isMap = !getEl("mapView")?.classList.contains("hidden");
@@ -154,7 +154,7 @@ const updateHoursUI = () => {
     };
 };
 
-// Syncs updates to the exact start of every minute without refreshing
+// Updates at the start of every minute without refreshing
 const startLiveTimer = () => {
     const tick = () => {
         updateHoursUI();
@@ -165,7 +165,7 @@ const startLiveTimer = () => {
     window.addEventListener("focus", updateHoursUI);
 };
 
-// Loads hours.json, watches card/modal renders, and starts live updates
+// Loads hours.json, watches card and modal render, starts live updates
 fetch("data/hours.json")
     .then((r) => r.json())
     .then((data) => {
