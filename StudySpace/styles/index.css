@@ -8,6 +8,9 @@
     font-size: 40px;
     margin-bottom: 14px;
 }
+.hero h1 span {
+    color: rgb(62, 64, 187);
+}
 .hero p {
     color: gray;
     margin-bottom: 24px;
@@ -29,6 +32,24 @@
 .btn-group {
     display: flex;
     gap: 12px;
+}
+
+/* Home page buttons, same black outline with an indigo main button */
+.hero .btn {
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.hero .btn-dark {
+    background: rgb(62, 64, 187);
+    color: white;
+    box-shadow: 3px 3px 0 black;
+}
+.hero .btn-light {
+    background: white;
+    box-shadow: 3px 3px 0 black;
+}
+.hero .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 black;
 }
 
 /* Mobile Responsiveness */
